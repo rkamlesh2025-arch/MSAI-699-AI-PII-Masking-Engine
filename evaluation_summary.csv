@@ -1,0 +1,7 @@
+Configuration,Feature Engineering,Confidence Threshold,Samples,True Positives,False Positives,False Negatives,Entity Accuracy,Precision,Recall,F1 Score,Sample Exact-Match Accuracy
+Baseline - No Feature Engineering,False,0.0,20,42,11,0,0.7925,0.7925,1.0,0.8842,0.7
+Improved - Feature Engineering - Threshold 0.50,True,0.5,20,42,4,0,0.913,0.913,1.0,0.9545,0.8
+Improved - Feature Engineering - Threshold 0.70,True,0.7,20,42,4,0,0.913,0.913,1.0,0.9545,0.8
+Improved - Feature Engineering - Threshold 0.80,True,0.8,20,42,3,0,0.9333,0.9333,1.0,0.9655,0.85
+Improved - Feature Engineering - Threshold 0.90,True,0.9,20,42,3,0,0.9333,0.9333,1.0,0.9655,0.85
+Improved - Feature Engineering - Threshold 0.95,True,0.95,20,42,2,0,0.9545,0.9545,1.0,0.9767,0.9

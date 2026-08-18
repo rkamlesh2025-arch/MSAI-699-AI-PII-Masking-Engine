@@ -1,0 +1,8 @@
+Entity,Type,Confidence,Detection Method,Explanation
+john.smith@gmail.com,EMAIL,1.0,Regex,The value matched the standard structure of an email address using a regular expression rule. Detection method: Regex. Confidence score: 1.0000.
+Main Street,LOC,0.9927,BERT NER,The BERT model identified this text as a geographic location based on the words and context around it. Detection method: BERT NER. Confidence score: 0.9927.
+New York,LOC,0.9988,BERT NER,The BERT model identified this text as a geographic location based on the words and context around it. Detection method: BERT NER. Confidence score: 0.9988.
+JPMorgan Chase,ORG,0.9982,BERT NER,The BERT model identified this text as an organization or company name based on its context. Detection method: BERT NER. Confidence score: 0.9982.
+John Smith,PER,0.9995,BERT NER,The BERT Named Entity Recognition model identified this text as a person name based on the surrounding context. Detection method: BERT NER. Confidence score: 0.9995.
+212-555-1234,PHONE,1.0,Regex,The value matched a recognized United States phone number pattern using a regular expression rule. Detection method: Regex. Confidence score: 1.0000.
+123-45-6789,SSN,1.0,Regex,The value matched the standard United States Social Security Number format using a regular expression rule. Detection method: Regex. Confidence score: 1.0000.

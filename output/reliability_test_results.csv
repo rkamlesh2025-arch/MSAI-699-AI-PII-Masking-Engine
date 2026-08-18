@@ -1,0 +1,7 @@
+Test Name,Input,Expected Behavior,Actual Behavior,Passed,Notes,Execution Time
+Repeated-input consistency,John Smith works at JPMorgan Chase and can be reached at john.smith@gmail.com.,All five runs should detect the same entities.,Identical across all runs,True,Repeated-run stability check.,0.621354
+Formatting robustness,(212)5551234 ; 212-555-1234 ; 212.555.1234 ; 212 555 1234,All phone variants normalize to 212-555-1234.,Canonicalized to 212-555-1234,True,Equivalent phone strings should normalize consistently.,0.128081
+Case variation,JOHN.SMITH@GMAIL.COM ; john.smith@gmail.com ; John.Smith@gmail.com,Equivalent email variants should produce the same entity.,Case-insensitive email normalization preserved,True,Email comparisons should be case-normalized.,0.08715
+No-PII text,The KYC review was completed successfully.,No PII detected.,No PII detected,True,A clean non-PII control sentence.,0.031632
+Long input,Repeated multi-sentence input,Long input should process without crashing and should keep extracting entities.,Processed in 0.075435s and found 11 entities,True,Timing and truncation resilience check for extended input.,0.075435
+Special characters,John O'Connor ; Anne-Marie Smith ; José García,The model should run without crashing on punctuation-heavy names.,Handled names with punctuation and accents,True,This reveals tokenization limitations for names with punctuation and accents.,0.105304

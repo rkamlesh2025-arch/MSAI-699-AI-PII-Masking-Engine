@@ -1,0 +1,671 @@
+[
+  {
+    "id": 1,
+    "text": "John Smith works for JPMorgan Chase in New York.",
+    "expected_entities": [
+      {"entity": "John Smith", "type": "PERSON"},
+      {"entity": "JPMorgan Chase", "type": "ORGANIZATION"},
+      {"entity": "New York", "type": "LOCATION"}
+    ],
+    "test_category": "standard"
+  },
+  {
+    "id": 2,
+    "text": "Maria Garcia lives in Chicago and works at Microsoft.",
+    "expected_entities": [
+      {"entity": "Maria Garcia", "type": "PERSON"},
+      {"entity": "Chicago", "type": "LOCATION"},
+      {"entity": "Microsoft", "type": "ORGANIZATION"}
+    ],
+    "test_category": "standard"
+  },
+  {
+    "id": 3,
+    "text": "Michael Johnson from Seattle visited London.",
+    "expected_entities": [
+      {"entity": "Michael Johnson", "type": "PERSON"},
+      {"entity": "Seattle", "type": "LOCATION"},
+      {"entity": "London", "type": "LOCATION"}
+    ],
+    "test_category": "standard"
+  },
+  {
+    "id": 4,
+    "text": "Emily Davis met with Deloitte in Boston.",
+    "expected_entities": [
+      {"entity": "Emily Davis", "type": "PERSON"},
+      {"entity": "Deloitte", "type": "ORGANIZATION"},
+      {"entity": "Boston", "type": "LOCATION"}
+    ],
+    "test_category": "standard"
+  },
+  {
+    "id": 5,
+    "text": "David Lee works for Apple and lives in San Francisco.",
+    "expected_entities": [
+      {"entity": "David Lee", "type": "PERSON"},
+      {"entity": "Apple", "type": "ORGANIZATION"},
+      {"entity": "San Francisco", "type": "LOCATION"}
+    ],
+    "test_category": "standard"
+  },
+  {
+    "id": 6,
+    "text": "Sarah Wilson is the lead at JPMorgan Chase in New York City.",
+    "expected_entities": [
+      {"entity": "Sarah Wilson", "type": "PERSON"},
+      {"entity": "JPMorgan Chase", "type": "ORGANIZATION"},
+      {"entity": "New York City", "type": "LOCATION"}
+    ],
+    "test_category": "standard"
+  },
+  {
+    "id": 7,
+    "text": "Robert Brown met Anna Patel at Google in Austin.",
+    "expected_entities": [
+      {"entity": "Robert Brown", "type": "PERSON"},
+      {"entity": "Anna Patel", "type": "PERSON"},
+      {"entity": "Google", "type": "ORGANIZATION"},
+      {"entity": "Austin", "type": "LOCATION"}
+    ],
+    "test_category": "standard"
+  },
+  {
+    "id": 8,
+    "text": "Olivia Martinez returned from Paris and spoke with Oracle.",
+    "expected_entities": [
+      {"entity": "Olivia Martinez", "type": "PERSON"},
+      {"entity": "Paris", "type": "LOCATION"},
+      {"entity": "Oracle", "type": "ORGANIZATION"}
+    ],
+    "test_category": "standard"
+  },
+  {
+    "id": 9,
+    "text": "JOHN SMITH email is JOHN.SMITH@GMAIL.COM and works at JPMorgan Chase.",
+    "expected_entities": [
+      {"entity": "JOHN SMITH", "type": "PERSON"},
+      {"entity": "JOHN.SMITH@GMAIL.COM", "type": "EMAIL"},
+      {"entity": "JPMorgan Chase", "type": "ORGANIZATION"}
+    ],
+    "test_category": "formatting_variation"
+  },
+  {
+    "id": 10,
+    "text": "Phone: (555) 123-4567 and email: jane.doe@icloud.com for Maria Garcia.",
+    "expected_entities": [
+      {"entity": "Maria Garcia", "type": "PERSON"},
+      {"entity": "(555) 123-4567", "type": "PHONE"},
+      {"entity": "jane.doe@icloud.com", "type": "EMAIL"}
+    ],
+    "test_category": "formatting_variation"
+  },
+  {
+    "id": 11,
+    "text": "Mary   Jones   lives at 123 Main Street   in Boston.",
+    "expected_entities": [
+      {"entity": "Mary Jones", "type": "PERSON"},
+      {"entity": "123 Main Street", "type": "ADDRESS"},
+      {"entity": "Boston", "type": "LOCATION"}
+    ],
+    "test_category": "formatting_variation"
+  },
+  {
+    "id": 12,
+    "text": "ALEXANDER CHEN uses alex.chen@outlook.com and works at Google.",
+    "expected_entities": [
+      {"entity": "ALEXANDER CHEN", "type": "PERSON"},
+      {"entity": "alex.chen@outlook.com", "type": "EMAIL"},
+      {"entity": "Google", "type": "ORGANIZATION"}
+    ],
+    "test_category": "formatting_variation"
+  },
+  {
+    "id": 13,
+    "text": "Bob    Miller   has phone 555-987-6543 and lives in Seattle.",
+    "expected_entities": [
+      {"entity": "Bob Miller", "type": "PERSON"},
+      {"entity": "555-987-6543", "type": "PHONE"},
+      {"entity": "Seattle", "type": "LOCATION"}
+    ],
+    "test_category": "formatting_variation"
+  },
+  {
+    "id": 14,
+    "text": "Lisa Wang, 555.111.2222, and email LISA@YAHOO.COM visited Chicago.",
+    "expected_entities": [
+      {"entity": "Lisa Wang", "type": "PERSON"},
+      {"entity": "555.111.2222", "type": "PHONE"},
+      {"entity": "LISA@YAHOO.COM", "type": "EMAIL"},
+      {"entity": "Chicago", "type": "LOCATION"}
+    ],
+    "test_category": "formatting_variation"
+  },
+  {
+    "id": 15,
+    "text": "Joseph  Kim  lives in   SAN FRANCISCO  CA  and works for Acme.",
+    "expected_entities": [
+      {"entity": "Joseph Kim", "type": "PERSON"},
+      {"entity": "SAN FRANCISCO", "type": "LOCATION"},
+      {"entity": "CA", "type": "LOCATION"},
+      {"entity": "Acme", "type": "ORGANIZATION"}
+    ],
+    "test_category": "formatting_variation"
+  },
+  {
+    "id": 16,
+    "text": "Sam Walker, phone (555) 111-9898 and email sam.walker@gmail.com met in Denver.",
+    "expected_entities": [
+      {"entity": "Sam Walker", "type": "PERSON"},
+      {"entity": "(555) 111-9898", "type": "PHONE"},
+      {"entity": "sam.walker@gmail.com", "type": "EMAIL"},
+      {"entity": "Denver", "type": "LOCATION"}
+    ],
+    "test_category": "formatting_variation"
+  },
+  {
+    "id": 17,
+    "text": "Delta announced a merger in Atlanta and the reporter spoke with Parker.",
+    "expected_entities": [
+      {"entity": "Delta", "type": "ORGANIZATION"},
+      {"entity": "Atlanta", "type": "LOCATION"},
+      {"entity": "Parker", "type": "PERSON"}
+    ],
+    "test_category": "ambiguous_text"
+  },
+  {
+    "id": 18,
+    "text": "Jordan met with Wells Fargo in Boston and discussed a project.",
+    "expected_entities": [
+      {"entity": "Jordan", "type": "PERSON"},
+      {"entity": "Wells Fargo", "type": "ORGANIZATION"},
+      {"entity": "Boston", "type": "LOCATION"}
+    ],
+    "test_category": "ambiguous_text"
+  },
+  {
+    "id": 19,
+    "text": "Casey works at Atlas in Seattle and also knows Michael.",
+    "expected_entities": [
+      {"entity": "Casey", "type": "PERSON"},
+      {"entity": "Atlas", "type": "ORGANIZATION"},
+      {"entity": "Seattle", "type": "LOCATION"},
+      {"entity": "Michael", "type": "PERSON"}
+    ],
+    "test_category": "ambiguous_text"
+  },
+  {
+    "id": 20,
+    "text": "Riley is a manager at Summit Bank in Phoenix.",
+    "expected_entities": [
+      {"entity": "Riley", "type": "PERSON"},
+      {"entity": "Summit Bank", "type": "ORGANIZATION"},
+      {"entity": "Phoenix", "type": "LOCATION"}
+    ],
+    "test_category": "ambiguous_text"
+  },
+  {
+    "id": 21,
+    "text": "Harper reviewed a proposal from Sterling before flying to Dallas.",
+    "expected_entities": [
+      {"entity": "Harper", "type": "PERSON"},
+      {"entity": "Sterling", "type": "ORGANIZATION"},
+      {"entity": "Dallas", "type": "LOCATION"}
+    ],
+    "test_category": "ambiguous_text"
+  },
+  {
+    "id": 22,
+    "text": "Quinn handles accounts at Zenith in Miami and reports to Carter.",
+    "expected_entities": [
+      {"entity": "Quinn", "type": "PERSON"},
+      {"entity": "Zenith", "type": "ORGANIZATION"},
+      {"entity": "Miami", "type": "LOCATION"},
+      {"entity": "Carter", "type": "PERSON"}
+    ],
+    "test_category": "ambiguous_text"
+  },
+  {
+    "id": 23,
+    "text": "Madison met with Nova at a conference in Chicago.",
+    "expected_entities": [
+      {"entity": "Madison", "type": "PERSON"},
+      {"entity": "Nova", "type": "ORGANIZATION"},
+      {"entity": "Chicago", "type": "LOCATION"}
+    ],
+    "test_category": "ambiguous_text"
+  },
+  {
+    "id": 24,
+    "text": "Riley and Parker spoke with Acme in Denver on Friday.",
+    "expected_entities": [
+      {"entity": "Riley", "type": "PERSON"},
+      {"entity": "Parker", "type": "PERSON"},
+      {"entity": "Acme", "type": "ORGANIZATION"},
+      {"entity": "Denver", "type": "LOCATION"}
+    ],
+    "test_category": "ambiguous_text"
+  },
+  {
+    "id": 25,
+    "text": "A quiet afternoon in the office with no personal details.",
+    "expected_entities": [],
+    "test_category": "negative_sample"
+  },
+  {
+    "id": 26,
+    "text": "Please review the quarterly earnings summary for the team.",
+    "expected_entities": [],
+    "test_category": "negative_sample"
+  },
+  {
+    "id": 27,
+    "text": "The meeting starts at 3 PM tomorrow in the conference room.",
+    "expected_entities": [],
+    "test_category": "negative_sample"
+  },
+  {
+    "id": 28,
+    "text": "We celebrate the holiday weekend next week with lunch.",
+    "expected_entities": [],
+    "test_category": "negative_sample"
+  },
+  {
+    "id": 29,
+    "text": "This document contains only project updates and budgets.",
+    "expected_entities": [],
+    "test_category": "negative_sample"
+  },
+  {
+    "id": 30,
+    "text": "No contact information is present in this message.",
+    "expected_entities": [],
+    "test_category": "negative_sample"
+  },
+  {
+    "id": 31,
+    "text": "Product launch notes for the East division are ready.",
+    "expected_entities": [],
+    "test_category": "negative_sample"
+  },
+  {
+    "id": 32,
+    "text": "The weather is mild and traffic is light this morning.",
+    "expected_entities": [],
+    "test_category": "negative_sample"
+  },
+  {
+    "id": 33,
+    "text": "123 Main Street, Springfield, IL 62704 is the billing address.",
+    "expected_entities": [
+      {"entity": "123 Main Street", "type": "ADDRESS"},
+      {"entity": "Springfield", "type": "LOCATION"},
+      {"entity": "IL", "type": "LOCATION"},
+      {"entity": "62704", "type": "ZIP"}
+    ],
+    "test_category": "address"
+  },
+  {
+    "id": 34,
+    "text": "45 Oak Avenue, Austin, TX 78701 is the new office address.",
+    "expected_entities": [
+      {"entity": "45 Oak Avenue", "type": "ADDRESS"},
+      {"entity": "Austin", "type": "LOCATION"},
+      {"entity": "TX", "type": "LOCATION"},
+      {"entity": "78701", "type": "ZIP"}
+    ],
+    "test_category": "address"
+  },
+  {
+    "id": 35,
+    "text": "890 Harbor Blvd, Seattle, WA 98101 is the service center.",
+    "expected_entities": [
+      {"entity": "890 Harbor Blvd", "type": "ADDRESS"},
+      {"entity": "Seattle", "type": "LOCATION"},
+      {"entity": "WA", "type": "LOCATION"},
+      {"entity": "98101", "type": "ZIP"}
+    ],
+    "test_category": "address"
+  },
+  {
+    "id": 36,
+    "text": "200 Pine Road, Denver, CO 80203 is listed on the invoice.",
+    "expected_entities": [
+      {"entity": "200 Pine Road", "type": "ADDRESS"},
+      {"entity": "Denver", "type": "LOCATION"},
+      {"entity": "CO", "type": "LOCATION"},
+      {"entity": "80203", "type": "ZIP"}
+    ],
+    "test_category": "address"
+  },
+  {
+    "id": 37,
+    "text": "12 Cedar Lane, Boston, MA 02110 is the home address.",
+    "expected_entities": [
+      {"entity": "12 Cedar Lane", "type": "ADDRESS"},
+      {"entity": "Boston", "type": "LOCATION"},
+      {"entity": "MA", "type": "LOCATION"},
+      {"entity": "02110", "type": "ZIP"}
+    ],
+    "test_category": "address"
+  },
+  {
+    "id": 38,
+    "text": "77 River Drive, Portland, OR 97205 is the shipping address.",
+    "expected_entities": [
+      {"entity": "77 River Drive", "type": "ADDRESS"},
+      {"entity": "Portland", "type": "LOCATION"},
+      {"entity": "OR", "type": "LOCATION"},
+      {"entity": "97205", "type": "ZIP"}
+    ],
+    "test_category": "address"
+  },
+  {
+    "id": 39,
+    "text": "999 North 5th Street, Phoenix, AZ 85004 is the warehouse site.",
+    "expected_entities": [
+      {"entity": "999 North 5th Street", "type": "ADDRESS"},
+      {"entity": "Phoenix", "type": "LOCATION"},
+      {"entity": "AZ", "type": "LOCATION"},
+      {"entity": "85004", "type": "ZIP"}
+    ],
+    "test_category": "address"
+  },
+  {
+    "id": 40,
+    "text": "18 Elm Court, Miami, FL 33101 is on file for the account.",
+    "expected_entities": [
+      {"entity": "18 Elm Court", "type": "ADDRESS"},
+      {"entity": "Miami", "type": "LOCATION"},
+      {"entity": "FL", "type": "LOCATION"},
+      {"entity": "33101", "type": "ZIP"}
+    ],
+    "test_category": "address"
+  },
+  {
+    "id": 41,
+    "text": "Aeliana Voss attended the summit in Zurich.",
+    "expected_entities": [
+      {"entity": "Aeliana Voss", "type": "PERSON"},
+      {"entity": "Zurich", "type": "LOCATION"}
+    ],
+    "test_category": "rare_names"
+  },
+  {
+    "id": 42,
+    "text": "Xylohn Wren called from Reykjavik and spoke with Soraya.",
+    "expected_entities": [
+      {"entity": "Xylohn Wren", "type": "PERSON"},
+      {"entity": "Reykjavik", "type": "LOCATION"},
+      {"entity": "Soraya", "type": "PERSON"}
+    ],
+    "test_category": "rare_names"
+  },
+  {
+    "id": 43,
+    "text": "Imani Quill shipped a package to Marseille.",
+    "expected_entities": [
+      {"entity": "Imani Quill", "type": "PERSON"},
+      {"entity": "Marseille", "type": "LOCATION"}
+    ],
+    "test_category": "rare_names"
+  },
+  {
+    "id": 44,
+    "text": "Oren Sayevich lives near Oslo and works at Norse Labs.",
+    "expected_entities": [
+      {"entity": "Oren Sayevich", "type": "PERSON"},
+      {"entity": "Oslo", "type": "LOCATION"},
+      {"entity": "Norse Labs", "type": "ORGANIZATION"}
+    ],
+    "test_category": "rare_names"
+  },
+  {
+    "id": 45,
+    "text": "Yara Nefru visited Cologne in the summer.",
+    "expected_entities": [
+      {"entity": "Yara Nefru", "type": "PERSON"},
+      {"entity": "Cologne", "type": "LOCATION"}
+    ],
+    "test_category": "rare_names"
+  },
+  {
+    "id": 46,
+    "text": "Caelan Dorsey is based in Tallinn for the next quarter.",
+    "expected_entities": [
+      {"entity": "Caelan Dorsey", "type": "PERSON"},
+      {"entity": "Tallinn", "type": "LOCATION"}
+    ],
+    "test_category": "rare_names"
+  },
+  {
+    "id": 47,
+    "text": "Tamsin Velez works with Aarhus on a new strategy.",
+    "expected_entities": [
+      {"entity": "Tamsin Velez", "type": "PERSON"},
+      {"entity": "Aarhus", "type": "LOCATION"}
+    ],
+    "test_category": "rare_names"
+  },
+  {
+    "id": 48,
+    "text": "Zephyr Morrow moved to Reykjavik for a role at Spiral.",
+    "expected_entities": [
+      {"entity": "Zephyr Morrow", "type": "PERSON"},
+      {"entity": "Reykjavik", "type": "LOCATION"},
+      {"entity": "Spiral", "type": "ORGANIZATION"}
+    ],
+    "test_category": "rare_names"
+  },
+  {
+    "id": 49,
+    "text": "John Smith, 555-123-4567, john.smith@gmail.com, and 123 Main Street, Springfield, IL 62704.",
+    "expected_entities": [
+      {"entity": "John Smith", "type": "PERSON"},
+      {"entity": "555-123-4567", "type": "PHONE"},
+      {"entity": "john.smith@gmail.com", "type": "EMAIL"},
+      {"entity": "123 Main Street", "type": "ADDRESS"},
+      {"entity": "Springfield", "type": "LOCATION"},
+      {"entity": "IL", "type": "LOCATION"},
+      {"entity": "62704", "type": "ZIP"}
+    ],
+    "test_category": "multiple_pii"
+  },
+  {
+    "id": 50,
+    "text": "Maria Garcia from 45 Oak Avenue, Austin, TX 78701 can be reached at 512-555-0101 or maria.garcia@aol.com.",
+    "expected_entities": [
+      {"entity": "Maria Garcia", "type": "PERSON"},
+      {"entity": "45 Oak Avenue", "type": "ADDRESS"},
+      {"entity": "Austin", "type": "LOCATION"},
+      {"entity": "TX", "type": "LOCATION"},
+      {"entity": "78701", "type": "ZIP"},
+      {"entity": "512-555-0101", "type": "PHONE"},
+      {"entity": "maria.garcia@aol.com", "type": "EMAIL"}
+    ],
+    "test_category": "multiple_pii"
+  },
+  {
+    "id": 51,
+    "text": "David Lee works at Microsoft, email dlee@company.com, phone 617-999-1234, and lives in Boston, MA 02110.",
+    "expected_entities": [
+      {"entity": "David Lee", "type": "PERSON"},
+      {"entity": "Microsoft", "type": "ORGANIZATION"},
+      {"entity": "dlee@company.com", "type": "EMAIL"},
+      {"entity": "617-999-1234", "type": "PHONE"},
+      {"entity": "Boston", "type": "LOCATION"},
+      {"entity": "MA", "type": "LOCATION"},
+      {"entity": "02110", "type": "ZIP"}
+    ],
+    "test_category": "multiple_pii"
+  },
+  {
+    "id": 52,
+    "text": "Sarah Wilson, 444-321-9090, s.wilson@icloud.com, works at JPMorgan Chase in New York.",
+    "expected_entities": [
+      {"entity": "Sarah Wilson", "type": "PERSON"},
+      {"entity": "444-321-9090", "type": "PHONE"},
+      {"entity": "s.wilson@icloud.com", "type": "EMAIL"},
+      {"entity": "JPMorgan Chase", "type": "ORGANIZATION"},
+      {"entity": "New York", "type": "LOCATION"}
+    ],
+    "test_category": "multiple_pii"
+  },
+  {
+    "id": 53,
+    "text": "Emily Davis, 206-555-7788, emily.davis@protonmail.com, and 200 Pine Road, Denver, CO 80203.",
+    "expected_entities": [
+      {"entity": "Emily Davis", "type": "PERSON"},
+      {"entity": "206-555-7788", "type": "PHONE"},
+      {"entity": "emily.davis@protonmail.com", "type": "EMAIL"},
+      {"entity": "200 Pine Road", "type": "ADDRESS"},
+      {"entity": "Denver", "type": "LOCATION"},
+      {"entity": "CO", "type": "LOCATION"},
+      {"entity": "80203", "type": "ZIP"}
+    ],
+    "test_category": "multiple_pii"
+  },
+  {
+    "id": 54,
+    "text": "Michael Brown, 303-711-2211, mbrown@outlook.com, at Acme Labs in Chicago.",
+    "expected_entities": [
+      {"entity": "Michael Brown", "type": "PERSON"},
+      {"entity": "303-711-2211", "type": "PHONE"},
+      {"entity": "mbrown@outlook.com", "type": "EMAIL"},
+      {"entity": "Acme Labs", "type": "ORGANIZATION"},
+      {"entity": "Chicago", "type": "LOCATION"}
+    ],
+    "test_category": "multiple_pii"
+  },
+  {
+    "id": 55,
+    "text": "Olivia Martinez, 310-555-8876, olivia.martinez@gmail.com, located in Los Angeles, CA 90001.",
+    "expected_entities": [
+      {"entity": "Olivia Martinez", "type": "PERSON"},
+      {"entity": "310-555-8876", "type": "PHONE"},
+      {"entity": "olivia.martinez@gmail.com", "type": "EMAIL"},
+      {"entity": "Los Angeles", "type": "LOCATION"},
+      {"entity": "CA", "type": "LOCATION"},
+      {"entity": "90001", "type": "ZIP"}
+    ],
+    "test_category": "multiple_pii"
+  },
+  {
+    "id": 56,
+    "text": "Robert Chen has phone 415-555-3322, email robert.chen@edu.org, and works at Stanford University.",
+    "expected_entities": [
+      {"entity": "Robert Chen", "type": "PERSON"},
+      {"entity": "415-555-3322", "type": "PHONE"},
+      {"entity": "robert.chen@edu.org", "type": "EMAIL"},
+      {"entity": "Stanford University", "type": "ORGANIZATION"}
+    ],
+    "test_category": "multiple_pii"
+  },
+  {
+    "id": 57,
+    "text": "Alice Johnson works at Alpha Labs in Boston.",
+    "expected_entities": [
+      {"entity": "Alice Johnson", "type": "PERSON"},
+      {"entity": "Alpha Labs", "type": "ORGANIZATION"},
+      {"entity": "Boston", "type": "LOCATION"}
+    ],
+    "test_category": "boundary_case"
+  },
+  {
+    "id": 58,
+    "text": "Maria Torres called from 555-111-2222 about a shipment.",
+    "expected_entities": [
+      {"entity": "Maria Torres", "type": "PERSON"},
+      {"entity": "555-111-2222", "type": "PHONE"}
+    ],
+    "test_category": "boundary_case"
+  },
+  {
+    "id": 59,
+    "text": "Laura Kim is from New York and works for a startup.",
+    "expected_entities": [
+      {"entity": "Laura Kim", "type": "PERSON"},
+      {"entity": "New York", "type": "LOCATION"}
+    ],
+    "test_category": "boundary_case"
+  },
+  {
+    "id": 60,
+    "text": "Elena Petrova contacted Acme in Seattle for a meeting.",
+    "expected_entities": [
+      {"entity": "Elena Petrova", "type": "PERSON"},
+      {"entity": "Acme", "type": "ORGANIZATION"},
+      {"entity": "Seattle", "type": "LOCATION"}
+    ],
+    "test_category": "boundary_case"
+  },
+  {
+    "id": 61,
+    "text": "Daniel Wu emailed daniel.wu@company.com about the budget.",
+    "expected_entities": [
+      {"entity": "Daniel Wu", "type": "PERSON"},
+      {"entity": "daniel.wu@company.com", "type": "EMAIL"}
+    ],
+    "test_category": "boundary_case"
+  },
+  {
+    "id": 62,
+    "text": "Claire O'Neil lived in Chicago during the audit.",
+    "expected_entities": [
+      {"entity": "Claire O'Neil", "type": "PERSON"},
+      {"entity": "Chicago", "type": "LOCATION"}
+    ],
+    "test_category": "boundary_case"
+  },
+  {
+    "id": 63,
+    "text": "Nicholas Hall visited London for a conference.",
+    "expected_entities": [
+      {"entity": "Nicholas Hall", "type": "PERSON"},
+      {"entity": "London", "type": "LOCATION"}
+    ],
+    "test_category": "boundary_case"
+  },
+  {
+    "id": 64,
+    "text": "",
+    "expected_entities": [],
+    "test_category": "invalid_input"
+  },
+  {
+    "id": 65,
+    "text": "   ",
+    "expected_entities": [],
+    "test_category": "invalid_input"
+  },
+  {
+    "id": 66,
+    "text": "!!!@@@###",
+    "expected_entities": [],
+    "test_category": "invalid_input"
+  },
+  {
+    "id": 67,
+    "text": "\n\t",
+    "expected_entities": [],
+    "test_category": "invalid_input"
+  },
+  {
+    "id": 68,
+    "text": "N/A",
+    "expected_entities": [],
+    "test_category": "invalid_input"
+  },
+  {
+    "id": 69,
+    "text": "null",
+    "expected_entities": [],
+    "test_category": "invalid_input"
+  },
+  {
+    "id": 70,
+    "text": "[]",
+    "expected_entities": [],
+    "test_category": "invalid_input"
+  }
+]

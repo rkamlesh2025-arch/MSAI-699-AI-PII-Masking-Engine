@@ -1,0 +1,23 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.8.2, pytest-8.3.5, pluggy-1.5.0 -- /Users/raghvendrakamlesh/Library/CloudStorage/OneDrive-Personal/Desktop/Personal/MSAI/MSAI-699/Week4_Project_Template/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/raghvendrakamlesh/Library/CloudStorage/OneDrive-Personal/Desktop/Personal/MSAI/MSAI-699/Week4_Project_Template
+plugins: anyio-4.5.2
+collecting ... collected 8 items
+
+test_api.py::test_health_endpoint PASSED                                 [ 12%]
+test_api.py::test_valid_pii_request PASSED                               [ 25%]
+test_api.py::test_empty_text_rejected PASSED                             [ 37%]
+test_api.py::test_missing_text_rejected PASSED                           [ 50%]
+test_api.py::test_threshold_below_zero_rejected PASSED                   [ 62%]
+test_api.py::test_threshold_above_one_rejected PASSED                    [ 75%]
+test_api.py::test_no_pii_text PASSED                                     [ 87%]
+test_api.py::test_masked_response_contains_expected_fields PASSED        [100%]
+
+=============================== warnings summary ===============================
+.venv/lib/python3.8/site-packages/urllib3/__init__.py:35
+  /Users/raghvendrakamlesh/Library/CloudStorage/OneDrive-Personal/Desktop/Personal/MSAI/MSAI-699/Week4_Project_Template/.venv/lib/python3.8/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+========================= 8 passed, 1 warning in 3.03s =========================

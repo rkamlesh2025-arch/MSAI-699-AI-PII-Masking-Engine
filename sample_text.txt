@@ -1,0 +1,9 @@
+John Smith lives at 123 Main Street, New York.
+
+His email address is JOHN.SMITH@gmail.com
+
+His phone number is (212)5551234
+
+His SSN is 123-45-6789
+
+He works for JPMorgan Chase.

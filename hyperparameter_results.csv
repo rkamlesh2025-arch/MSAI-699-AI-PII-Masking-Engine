@@ -1,0 +1,6 @@
+Confidence Threshold,BERT Entity Count,Regex Entity Count,Total Entity Count,Average BERT Confidence,Minimum BERT Confidence,Maximum BERT Confidence
+0.5,4,3,7,0.9973,0.9927,0.9995
+0.7,4,3,7,0.9973,0.9927,0.9995
+0.8,4,3,7,0.9973,0.9927,0.9995
+0.9,4,3,7,0.9973,0.9927,0.9995
+0.95,4,3,7,0.9973,0.9927,0.9995
